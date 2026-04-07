@@ -1,0 +1,3 @@
+# Don't copy build artifacts or local binaries
+server
+*.exe

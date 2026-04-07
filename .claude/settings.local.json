@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /c/Users/dokeb/Desktop/fitness-contest-platform/backend/cmd/server)",
+      "Bash(mkdir -p /c/Users/dokeb/Desktop/fitness-contest-platform/backend/internal/config)",
+      "Bash(mkdir -p /c/Users/dokeb/Desktop/fitness-contest-platform/backend/internal/handler)",
+      "Bash(mkdir -p /c/Users/dokeb/Desktop/fitness-contest-platform/backend/internal/middleware)",
+      "Bash(mkdir -p /c/Users/dokeb/Desktop/fitness-contest-platform/backend/internal/model)",
+      "Bash(go mod:*)",
+      "Bash(go build:*)",
+      "Bash(docker compose:*)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(bash:*)",
+      "Bash(netstat -ano)",
+      "Bash(tasklist /FI \"PID eq 17472\")",
+      "Bash(tasklist /FI \"PID eq 26512\")",
+      "Bash(powershell:*)",
+      "Bash(docker exec fitness-contest-platform-backend-1:*)",
+      "Bash(go version:*)"
+    ]
+  }
+}
