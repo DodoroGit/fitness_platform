@@ -2,25 +2,31 @@ package config
 
 import "os"
 
+type DatabaseConfig struct {
+	Host     string
+	Port     string
+	Name     string
+	User     string
+	Password string
+}
+
 type Config struct {
-	DBHost     string
-	DBPort     string
-	DBName     string
-	DBUser     string
-	DBPassword string
-	JWTSecret  string
-	Port       string
+	Database  DatabaseConfig
+	JWTSecret string
+	Port      string
 }
 
 func Load() *Config {
 	return &Config{
-		DBHost:     getEnv("DB_HOST", "localhost"),
-		DBPort:     getEnv("DB_PORT", "5432"),
-		DBName:     getEnv("DB_NAME", "fitness_contest"),
-		DBUser:     getEnv("DB_USER", "postgres"),
-		DBPassword: getEnv("DB_PASSWORD", "postgres123"),
-		JWTSecret:  getEnv("JWT_SECRET", "fitness-contest-secret-key-2026"),
-		Port:       getEnv("PORT", "8080"),
+		Database: DatabaseConfig{
+			Host:     getEnv("DB_HOST", "localhost"),
+			Port:     getEnv("DB_PORT", "5432"),
+			Name:     getEnv("DB_NAME", "fitness_contest"),
+			User:     getEnv("DB_USER", "postgres"),
+			Password: getEnv("DB_PASSWORD", "postgres123"),
+		},
+		JWTSecret: getEnv("JWT_SECRET", "fitness-contest-secret-key-2026"),
+		Port:      getEnv("PORT", "8080"),
 	}
 }
 

@@ -19,7 +19,7 @@ type Service struct {
 	jwtSecret string
 }
 
-func New(repo *repository.Repository, jwtSecret string) *Service {
+func NewService(repo *repository.Repository, jwtSecret string) *Service {
 	return &Service{repo: repo, jwtSecret: jwtSecret}
 }
 

@@ -15,7 +15,7 @@ type Handler struct {
 	svc *service.Service
 }
 
-func New(svc *service.Service) *Handler {
+func NewHandler(svc *service.Service) *Handler {
 	return &Handler{svc: svc}
 }
 
