@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.js'
+import BackfillModal from '../components/BackfillModal.jsx'
 
 const navItems = [
   { to: '/',           label: '首頁',   icon: '🏠', end: true },
@@ -12,6 +13,7 @@ const navItems = [
 export default function AppLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const [showBackfill, setShowBackfill] = useState(false)
 
   const handleLogout = () => {
     logout()
@@ -19,6 +21,7 @@ export default function AppLayout() {
   }
 
   const initials = user?.display_name?.[0] ?? '?'
+  const isAdmin = user?.username === 'wangwr'
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -30,6 +33,15 @@ export default function AppLayout() {
             <span className="font-bold text-slate-800 tracking-tight">減重大挑戰</span>
           </div>
           <div className="flex items-center gap-2">
+            {isAdmin && (
+              <button
+                onClick={() => setShowBackfill(true)}
+                className="w-8 h-8 rounded-full bg-amber-400 text-white flex items-center justify-center text-sm font-bold hover:bg-amber-500 transition-colors"
+                title="補登體重"
+              >
+                王
+              </button>
+            )}
             <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm font-bold">
               {initials}
             </div>
@@ -47,6 +59,10 @@ export default function AppLayout() {
       <main className="flex-1 max-w-lg mx-auto w-full px-4 py-5 pb-24">
         <Outlet />
       </main>
+
+      {showBackfill && (
+        <BackfillModal onClose={() => setShowBackfill(false)} />
+      )}
 
       {/* Bottom nav */}
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-50">

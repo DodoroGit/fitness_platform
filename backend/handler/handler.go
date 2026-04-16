@@ -100,6 +100,32 @@ func (h *Handler) AddDailyWeight(c *gin.Context) {
 	c.JSON(http.StatusOK, dw)
 }
 
+func (h *Handler) BackfillDailyWeight(c *gin.Context) {
+	callerID := c.GetInt("user_id")
+	var req model.BackfillDailyWeightRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	targetUserID := callerID
+	if req.TargetUsername != "" {
+		u, err := h.svc.GetUserByUsername(req.TargetUsername)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "找不到使用者: " + req.TargetUsername})
+			return
+		}
+		targetUserID = u.ID
+	}
+
+	dw, err := h.svc.BackfillDailyWeight(targetUserID, req.RecordDate, req.Weight)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, dw)
+}
+
 func (h *Handler) GetTodayWeight(c *gin.Context) {
 	userID := c.GetInt("user_id")
 	dw, err := h.svc.GetTodayWeight(userID)

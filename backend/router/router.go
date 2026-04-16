@@ -39,5 +39,12 @@ func Setup(h *handler.Handler, jwtSecret string) *gin.Engine {
 		auth.GET("/rules", h.GetRules)
 	}
 
+	admin := api.Group("")
+	admin.Use(middleware.Auth(jwtSecret))
+	admin.Use(middleware.RequireUsername("wangwr"))
+	{
+		admin.POST("/admin/backfill-weight", h.BackfillDailyWeight)
+	}
+
 	return r
 }

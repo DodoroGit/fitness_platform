@@ -57,6 +57,10 @@ func (s *Service) GetUser(userID int) (*model.User, error) {
 	return s.repo.FindUserByID(userID)
 }
 
+func (s *Service) GetUserByUsername(username string) (*model.User, error) {
+	return s.repo.FindUserByUsername(username)
+}
+
 // --- Initial Weight ---
 
 func (s *Service) GetInitialWeight(userID int) (*model.InitialWeight, error) {
@@ -119,6 +123,29 @@ func (s *Service) AddDailyWeight(userID int, recordDateStr string, weight float6
 	}
 	startDay := time.Date(comp.StartDate.Year(), comp.StartDate.Month(), comp.StartDate.Day(), 0, 0, 0, 0, time.UTC)
 	endDay := time.Date(comp.EndDate.Year(), comp.EndDate.Month(), comp.EndDate.Day(), 0, 0, 0, 0, time.UTC)
+	if recordDay.Before(startDay) || recordDay.After(endDay) {
+		return nil, errors.New("record date must be within competition period")
+	}
+
+	return s.repo.UpsertDailyWeight(userID, recordDate, weight)
+}
+
+// BackfillDailyWeight allows adding a weight record for any date within the competition period.
+// targetUserID is the user to record for (may differ from the admin caller).
+func (s *Service) BackfillDailyWeight(targetUserID int, recordDateStr string, weight float64) (*model.DailyWeight, error) {
+	userID := targetUserID
+	recordDate, err := time.Parse("2006-01-02", recordDateStr)
+	if err != nil {
+		return nil, errors.New("invalid date format, use YYYY-MM-DD")
+	}
+
+	comp, err := s.repo.GetActiveCompetition()
+	if err != nil {
+		return nil, errors.New("no active competition found")
+	}
+	startDay := time.Date(comp.StartDate.Year(), comp.StartDate.Month(), comp.StartDate.Day(), 0, 0, 0, 0, time.UTC)
+	endDay := time.Date(comp.EndDate.Year(), comp.EndDate.Month(), comp.EndDate.Day(), 0, 0, 0, 0, time.UTC)
+	recordDay := time.Date(recordDate.Year(), recordDate.Month(), recordDate.Day(), 0, 0, 0, 0, time.UTC)
 	if recordDay.Before(startDay) || recordDay.After(endDay) {
 		return nil, errors.New("record date must be within competition period")
 	}

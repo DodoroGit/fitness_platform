@@ -54,6 +54,12 @@ type AddDailyWeightRequest struct {
 	Weight     float64 `json:"weight" binding:"required,gt=0"`
 }
 
+type BackfillDailyWeightRequest struct {
+	RecordDate     string  `json:"record_date" binding:"required"`
+	Weight         float64 `json:"weight" binding:"required,gt=0"`
+	TargetUsername string  `json:"target_username"` // optional; defaults to self
+}
+
 type UserScore struct {
 	User           *User   `json:"user"`
 	InitialWeight  float64 `json:"initial_weight"`

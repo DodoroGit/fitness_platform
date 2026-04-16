@@ -52,6 +52,9 @@ func Auth(jwtSecret string) gin.HandlerFunc {
 		}
 
 		c.Set("user_id", int(userIDFloat))
+		if username, ok := claims["username"].(string); ok {
+			c.Set("username", username)
+		}
 		c.Next()
 	}
 }

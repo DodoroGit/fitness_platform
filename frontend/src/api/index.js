@@ -47,6 +47,7 @@ export const setInitialWeight = (data) => api.post('/api/v1/initial-weight', dat
 export const getDailyWeights = (params) => api.get('/api/v1/daily-weights', { params })
 export const addDailyWeight = (data) => api.post('/api/v1/daily-weights', data)
 export const getTodayWeight = () => api.get('/api/v1/daily-weights/today')
+export const backfillDailyWeight = (data) => api.post('/api/v1/admin/backfill-weight', data)
 
 // Dashboard
 export const getDashboard = () => api.get('/api/v1/dashboard')
